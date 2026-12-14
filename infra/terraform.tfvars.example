@@ -1,0 +1,46 @@
+# Ejemplo de configuración para la composición raíz de órdenes.
+#
+# Puede utilizarse directamente:
+#   terraform plan -var-file=terraform.tfvars.example
+#
+# O copiarse para mantener valores locales no versionados:
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# No incluyas access keys, secret keys, tokens ni perfiles con credenciales.
+# La autenticación debe resolverse por el entorno de ejecución, AWS_PROFILE,
+# AWS SSO o un rol de IAM.
+
+# Prefijo lógico del sistema y nombre del entorno desplegado.
+project_name = "orders-crud"
+environment  = "dev"
+
+# Región de referencia. El provider incluido en esta composición usa us-east-1.
+aws_region = "us-east-1"
+
+# Nombre base de la tabla e índice para consultar por estado y fecha.
+# La fecha createdAt se almacena como ISO 8601 UTC para conservar el orden
+# lexicográfico cronológico dentro del GSI.
+table_name        = "orders"
+status_index_name = "status-createdAt-index"
+
+# Vacío para AWS. Para un emulador local compatible puede usarse, por ejemplo,
+# "http://localhost:8000", siempre que la composición del provider lo habilite.
+dynamodb_endpoint = ""
+
+# Controles de durabilidad, cifrado y protección contra borrado.
+# En producción se recomienda activar las tres opciones.
+enable_point_in_time_recovery = true
+enable_server_side_encryption = true
+deletion_protection_enabled   = false
+
+# Nombre del atributo numérico de expiración. La cadena vacía desactiva TTL.
+ttl_attribute_name = ""
+
+# Etiquetas adicionales para gobierno, costos y operación.
+tags = {
+  Project     = "orders-crud"
+  Environment = "dev"
+  ManagedBy   = "Terraform"
+  Owner       = "platform-team"
+  CostCenter  = "engineering"
+}
